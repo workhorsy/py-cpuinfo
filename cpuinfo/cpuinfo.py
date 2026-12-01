@@ -161,9 +161,24 @@ class Trace:
 		'is_fail' : is_fail
 		}
 
+def _get_cpu_count():
+	if platform.system().lower() == 'windows':
+		try:
+			# GetActiveProcessorCount(ALL_PROCESSOR_GROUPS) includes processors across all Windows processor groups (>64)
+			ALL_PROCESSOR_GROUPS = 0xFFFF
+			get_active_processor_count = ctypes.windll.kernel32.GetActiveProcessorCount
+			get_active_processor_count.argtypes = [ctypes.c_uint16]
+			get_active_processor_count.restype = ctypes.c_uint32
+			count = get_active_processor_count(ALL_PROCESSOR_GROUPS)
+			if count > 0:
+				return count
+		except Exception:
+			pass
+	return multiprocessing.cpu_count()
+
 class DataSource:
 	bits = platform.architecture()[0]
-	cpu_count = multiprocessing.cpu_count()
+	cpu_count = _get_cpu_count()
 	is_windows = platform.system().lower() == 'windows'
 	arch_string_raw = platform.machine()
 	uname_string_raw = platform.uname()[5]
