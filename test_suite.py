@@ -78,6 +78,7 @@ from test_cpuid import TestCPUID
 from test_actual import TestActual
 from test_cli import TestCLI
 from test_bug_152_cpu_zero import TestBug152
+from test_bug_197_arm_arch import TestBug197
 from test_filter import TestFilter
 
 if __name__ == '__main__':
@@ -132,6 +133,7 @@ if __name__ == '__main__':
 		TestActual,
 		TestCLI,
 		TestBug152,
+		TestBug197,
 		TestFilter,
 	]
 
